@@ -1,6 +1,9 @@
 import csv
+from contextlib import redirect_stderr, redirect_stdout
+import io
 import itertools
 import json
+import os
 from pathlib import Path
 import random
 import subprocess
@@ -142,6 +145,29 @@ class CorrectnessTests(unittest.TestCase):
 
 
 class ValidationAndCliTests(unittest.TestCase):
+    def test_embedded_cli_preserves_stringio_stream_support(self):
+        from abatement_budget.cli import main
+        with tempfile.TemporaryDirectory() as temp:
+            output, errors = io.StringIO(), io.StringIO()
+            with redirect_stdout(output), redirect_stderr(errors):
+                code = main(["budget", str(ROOT / "examples/measures.csv"),
+                             "--budget", "12000", "--output-dir", temp])
+            self.assertEqual(code, 0, errors.getvalue())
+            self.assertEqual(json.loads(output.getvalue())["best"]["abatement_t"], 23)
+
+    def test_cli_uses_utf8_even_with_legacy_windows_stream_encoding(self):
+        env = {**os.environ, "PYTHONIOENCODING": "cp1252", "PYTHONUTF8": "0"}
+        with tempfile.TemporaryDirectory() as temp:
+            command = [sys.executable, "-m", "abatement_budget", "budget",
+                       str(ROOT / "examples/measures.csv"), "--output-dir", temp]
+            success = subprocess.run([*command, "--budget", "12000"], capture_output=True, env=env)
+            self.assertEqual(success.returncode, 0, success.stderr.decode("utf-8"))
+            data = json.loads(success.stdout.decode("utf-8"))
+            self.assertEqual(data["best"]["selected_measures"][0]["name"], "轻量化改造")
+            failure = subprocess.run([*command, "--budget", "-1"], capture_output=True, env=env)
+            self.assertEqual(failure.returncode, 1)
+            self.assertIn("错误", failure.stderr.decode("utf-8"))
+
     def test_invalid_values_and_duplicates(self):
         for values in [("NaN", 0, 1), (1, "Infinity", 1), (-1, 0, 1), (1, 0, -1)]:
             with self.subTest(values=values), self.assertRaises(InputError):

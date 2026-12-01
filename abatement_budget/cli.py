@@ -11,6 +11,14 @@ from .exports import report_dict, selected_csv, write_json, budget_curve, write_
 
 
 def main(argv=None):
+    # Redirected Windows streams may otherwise inherit a legacy code page,
+    # making Chinese JSON and diagnostics fail before callers can read them.
+    # Embedded callers may replace streams with StringIO, which has no
+    # reconfigure method; leave those in-memory streams alone.
+    for stream in (sys.stdout, sys.stderr):
+        reconfigure = getattr(stream, "reconfigure", None)
+        if callable(reconfigure):
+            reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser(description="车队减碳预算优化器（精确求解、离线运行）")
     parser.add_argument("mode", choices=["budget", "target"], help="预算最大减排 / 达标最低净成本")
     parser.add_argument("inputs", nargs="+", help="一个或多个同口径 UTF-8 CSV；ID 必须全局唯一")
