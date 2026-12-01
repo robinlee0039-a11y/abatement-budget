@@ -4,6 +4,8 @@
 
 编码为 UTF-8（接受 BOM），第一行为表头，每行一项措施。金额和减排量用十进制数字，不能带千位逗号、货币符号、NaN 或 Infinity。
 
+v0.3 声明 `emissions_basis`、任何 `lifecycle_*` 或 `lifetime_km` 列后，所有行必须完整一致提供 `emissions_basis`、`lifecycle_boundary_id`、`lifecycle_allocation_method`、`lifecycle_energy_factor_scope`、`lifecycle_coverage`。完整生命周期仅接受 `cradle_to_grave` / `complete`，分配为 `cutoff` 或 `avoided_burden`，能源范围为 `well_to_wheel` 或 `split`；明确的 `operational` 使用 `not_applicable` 分配，不能与生命周期混合。`lifetime_km` 为可选正数追溯字段，独立车队可不同。规则、来源及成本分项见 [生命周期说明](lifecycle.md)。
+
 | 字段 | 单位 / 类型 | 规则 |
 |---|---|---|
 | `id` | 文本 | 必填且全局唯一；用于确定性复算 |

@@ -53,7 +53,8 @@ def main(argv=None):
             max_budget = sum(groups.values())
         curve = budget_curve(result["frontier"], max_budget)
         write_curve_csv(out / "budget-curve.csv", curve)
-        write_curve_svg(out / "budget-curve.svg", curve, result["currency"], result["evaluation_years"], language=language)
+        write_curve_svg(out / "budget-curve.svg", curve, result["currency"], result["evaluation_years"], language=language,
+                        accounting=result["emissions_accounting"])
         print(json.dumps(data, ensure_ascii=False, indent=2))
         return 0 if result["feasible"] else 2
     except (InputError, StateLimitError, OSError, UnicodeError) as exc:

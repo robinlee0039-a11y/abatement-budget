@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="696" viewBox="0 0 1000 696" role="img" aria-label="Upfront spending cap and maximum cumulative abatement">
+<rect width="1000" height="696" fill="#f4f7f5"/>
+<style>text{font-family:Arial,"Microsoft YaHei",sans-serif;fill:#173d32}.title{font-size:30px;font-weight:700}.label{font-size:15px}.small{font-size:13px}</style>
+<text x="96" y="57" class="small" fill="#34775f">ABATEMENT BUDGET / EXACT OPTIMIZATION</text>
+<text x="96" y="101" class="title">Find more abatement within your budget</text>
+<text x="96" y="128" class="label">Maximum cumulative abatement · 15-year evaluation · USD</text>
+<path d="M 96 498.00 H 916" stroke="#d6e3dc"/>
+<text x="81" y="503.00" text-anchor="end" class="small">0.0</text>
+<text x="96.00" y="524" text-anchor="middle" class="small">0</text>
+<path d="M 96 428.00 H 916" stroke="#d6e3dc"/>
+<text x="81" y="433.00" text-anchor="end" class="small">41.4</text>
+<text x="260.00" y="524" text-anchor="middle" class="small">30,000</text>
+<path d="M 96 358.00 H 916" stroke="#d6e3dc"/>
+<text x="81" y="363.00" text-anchor="end" class="small">82.8</text>
+<text x="424.00" y="524" text-anchor="middle" class="small">60,000</text>
+<path d="M 96 288.00 H 916" stroke="#d6e3dc"/>
+<text x="81" y="293.00" text-anchor="end" class="small">124.2</text>
+<text x="588.00" y="524" text-anchor="middle" class="small">90,000</text>
+<path d="M 96 218.00 H 916" stroke="#d6e3dc"/>
+<text x="81" y="223.00" text-anchor="end" class="small">165.6</text>
+<text x="752.00" y="524" text-anchor="middle" class="small">120,000</text>
+<path d="M 96 148.00 H 916" stroke="#d6e3dc"/>
+<text x="81" y="153.00" text-anchor="end" class="small">207.0</text>
+<text x="916.00" y="524" text-anchor="middle" class="small">150,000</text>
+<path d="M 96.00 498.00 H 369.33 V 413.46 H 533.33 V 328.92 H 697.33 V 278.19 H 916.00 V 193.65" fill="none" stroke="#187459" stroke-width="4"/>
+<circle cx="96.00" cy="498.00" r="4" fill="#187459"><title>Budget 0; maximum abatement 0 metric tonnes CO2e; </title></circle>
+<circle cx="369.33" cy="413.46" r="4" fill="#187459"><title>Budget 50000; maximum abatement 50 metric tonnes CO2e; life-us-ice</title></circle>
+<circle cx="533.33" cy="328.92" r="4" fill="#187459"><title>Budget 80000; maximum abatement 100 metric tonnes CO2e; life-us-hev</title></circle>
+<circle cx="697.33" cy="278.19" r="4" fill="#187459"><title>Budget 110000; maximum abatement 130 metric tonnes CO2e; life-us-phev</title></circle>
+<circle cx="916.00" cy="193.65" r="4" fill="#187459"><title>Budget 150000; maximum abatement 180 metric tonnes CO2e; life-us-bev</title></circle>
+<text x="22" y="325" transform="rotate(-90 22 325)" text-anchor="middle" class="label">Abatement / metric tonnes CO2e</text>
+<text x="506" y="554" text-anchor="middle" class="label">Upfront spending cap / USD</text>
+<text x="96" y="588" class="small">One option per group · Future savings do not offset upfront spending · 1 tonne = 1000 kg</text>
+<text x="96" y="626" class="small">Emissions basis: cradle-to-grave; coverage complete under declared scope</text>
+<text x="96" y="648" class="small">Boundary: vehicle-fuel-cradle-to-grave-v1 | Allocation: cutoff | Energy: well_to_wheel</text>
+<text x="96" y="670" class="small">Sources / scenario links: Original synthetic whole-life fleet assumptions v0.3</text>
+</svg>

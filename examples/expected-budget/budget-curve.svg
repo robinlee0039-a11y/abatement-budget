@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="610" viewBox="0 0 1000 610" role="img" aria-label="预算上限与最大可达减排量阶梯图">
-<rect width="1000" height="610" fill="#f4f7f5"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="696" viewBox="0 0 1000 696" role="img" aria-label="预算上限与最大可达减排量阶梯图">
+<rect width="1000" height="696" fill="#f4f7f5"/>
 <style>text{font-family:Arial,"Microsoft YaHei",sans-serif;fill:#173d32}.title{font-size:30px;font-weight:700}.label{font-size:15px}.small{font-size:13px}</style>
 <text x="96" y="57" class="small" fill="#34775f">ABATEMENT BUDGET / EXACT OPTIMIZATION</text>
 <text x="96" y="101" class="title">同一笔预算，找到更多减排</text>
@@ -35,4 +35,7 @@
 <text x="22" y="325" transform="rotate(-90 22 325)" text-anchor="middle" class="label">累计减排 / t CO₂e</text>
 <text x="506" y="554" text-anchor="middle" class="label">前期预算上限</text>
 <text x="96" y="588" class="small">输入措施清单 · 每个互斥组最多选一项 · 未来节省不抵扣前期预算</text>
+<text x="96" y="626" class="small">排放口径：旧格式未声明；不据此声称完整生命周期减排</text>
+<text x="96" y="648" class="small">边界 / 回收分配 / 能源因子范围：未声明</text>
+<text x="96" y="670" class="small">来源 / 场景关联：urban-sedan; delivery; official</text>
 </svg>

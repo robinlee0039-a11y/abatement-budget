@@ -6,6 +6,7 @@ import json
 from decimal import Decimal
 from html import escape
 from pathlib import Path
+import textwrap
 
 from .core import Plan, rank_key
 from .i18n import localize_error
@@ -53,8 +54,13 @@ def report_dict(result, measures, alternatives=5, *, language="zh"):
                                   "Alternatives are non-dominated states, not every feasible subset.",
                                   "Amounts are undiscounted in one currency year; no automatic currency conversion."]})
     report["reason"] = localize_error(result["reason"], language)
+    report["emissions_accounting"] = dict(result["emissions_accounting"])
+    report["emissions_accounting"]["label"] = accounting_lines(result["emissions_accounting"], language)[0]
     if language == "en":
         report["assumptions"].append("t CO2e always means metric tonnes (1 t = 1000 kg), never US short tons.")
+        report["assumptions"].append("Lifecycle completeness is an input declaration under its stated boundary, not independent inventory verification. Costs are supplied whole-measure totals; no missing vehicle or replacement costs are inferred.")
+    else:
+        report["assumptions"].append("生命周期完整性仅指输入声明范围，不代表独立盘查认证；整项成本由输入提供，不推算缺失车辆或更换成本。")
     return report
 
 
@@ -102,7 +108,26 @@ def write_curve_csv(path, rows):
         writer.writerows(rows)
 
 
-def write_curve_svg(path, rows, currency, period, *, language="zh"):
+def accounting_lines(accounting, language="zh"):
+    """Human labels for scope and source links, including unclassified legacy data."""
+    english = language == "en"
+    if not accounting or not accounting.get("declared"):
+        first = "Emissions basis: not declared (legacy input); no full-lifecycle claim" if english else "排放口径：旧格式未声明；不据此声称完整生命周期减排"
+        second = "Boundary / allocation / energy scope: not declared" if english else "边界 / 回收分配 / 能源因子范围：未声明"
+    else:
+        basis = accounting["emissions_basis"]
+        basis_label = ("cradle-to-grave" if basis == "cradle_to_grave" else "operational") if english else ("从摇篮到坟墓" if basis == "cradle_to_grave" else "运行阶段")
+        first = f"Emissions basis: {basis_label}; coverage complete under declared scope" if english else f"排放口径：{basis_label}；声明范围内完整"
+        second = (("Boundary: " if english else "边界：") + accounting["lifecycle_boundary_id"]
+                  + (" | Allocation: " if english else " | 回收分配：") + accounting["lifecycle_allocation_method"]
+                  + (" | Energy: " if english else " | 能源范围：") + accounting["lifecycle_energy_factor_scope"])
+    references = accounting.get("source_references", []) if accounting else []
+    sources = list(dict.fromkeys(ref.get("source") or ref.get("scenario_id") or ref["measure_id"] for ref in references))
+    third = ("Sources / scenario links: " if english else "来源 / 场景关联：") + ("; ".join(sources) or ("not provided" if english else "未提供"))
+    return [first, second, third]
+
+
+def write_curve_svg(path, rows, currency, period, *, language="zh", accounting=None):
     english = language == "en"
     title = "Find more abatement within your budget" if english else "同一笔预算，找到更多减排"
     alt = "Upfront spending cap and maximum cumulative abatement" if english else "预算上限与最大可达减排量阶梯图"
@@ -112,13 +137,15 @@ def write_curve_svg(path, rows, currency, period, *, language="zh"):
     x_label = f"Upfront spending cap / {currency}" if english else "前期预算上限"
     footer = ("One option per group · Future savings do not offset upfront spending · 1 tonne = 1000 kg"
               if english else "输入措施清单 · 每个互斥组最多选一项 · 未来节省不抵扣前期预算")
-    width, height, left, top, plot_w, plot_h = 1000, 610, 96, 148, 820, 350
+    scope_lines = [line for paragraph in accounting_lines(accounting, language)
+                   for line in textwrap.wrap(paragraph, width=105 if english else 70)]
+    width, height, left, top, plot_w, plot_h = 1000, 630 + 22 * len(scope_lines), 96, 148, 820, 350
     xmax = max(float(r["budget"]) for r in rows) or 1
     ymax = max(float(r["max_abatement_t"]) for r in rows) * 1.15 or 1
     x = lambda v: left + float(v) / xmax * plot_w
     y = lambda v: top + plot_h - float(v) / ymax * plot_h
     parts = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-label="{escape(alt)}">',
-             '<rect width="1000" height="610" fill="#f4f7f5"/>',
+             f'<rect width="1000" height="{height}" fill="#f4f7f5"/>',
              '<style>text{font-family:Arial,"Microsoft YaHei",sans-serif;fill:#173d32}.title{font-size:30px;font-weight:700}.label{font-size:15px}.small{font-size:13px}</style>',
              '<text x="96" y="57" class="small" fill="#34775f">ABATEMENT BUDGET / EXACT OPTIMIZATION</text>',
              f'<text x="96" y="101" class="title">{escape(title)}</text>',
@@ -140,6 +167,9 @@ def write_curve_svg(path, rows, currency, period, *, language="zh"):
         parts.append(f'<circle cx="{x(row["budget"]):.2f}" cy="{y(row["max_abatement_t"]):.2f}" r="4" fill="#187459"><title>{escape(tooltip)}</title></circle>')
     parts += [f'<text x="22" y="325" transform="rotate(-90 22 325)" text-anchor="middle" class="label">{escape(y_label)}</text>',
               f'<text x="506" y="554" text-anchor="middle" class="label">{escape(x_label)}</text>',
-              f'<text x="96" y="588" class="small">{escape(footer)}</text>', '</svg>']
+              f'<text x="96" y="588" class="small">{escape(footer)}</text>']
+    for index, line in enumerate(scope_lines):
+        parts.append(f'<text x="96" y="{626 + index * 22}" class="small">{escape(line)}</text>')
+    parts.append('</svg>')
     Path(path).parent.mkdir(parents=True, exist_ok=True)
     Path(path).write_text("\n".join(parts), encoding="utf-8")

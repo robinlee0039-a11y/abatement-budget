@@ -4,6 +4,8 @@
 
 Use UTF-8 CSV; a byte-order mark is accepted. One header row, one measure per row. Numeric fields cannot contain currency symbols, thousands separators, NaN or Infinity. Every measure represents **whole-fleet incremental totals over one common evaluation period**.
 
+In v0.3, declaring `emissions_basis`, any `lifecycle_*` field or `lifetime_km` requires all five common fields: `emissions_basis`, `lifecycle_boundary_id`, `lifecycle_allocation_method`, `lifecycle_energy_factor_scope`, `lifecycle_coverage`. Complete lifecycle requires `cradle_to_grave` / `complete`, allocation `cutoff` or `avoided_burden`, and energy scope `well_to_wheel` or `split`. An explicitly separate `operational` basis uses `not_applicable` allocation. Mixing them, missing fields and truncated/incomplete coverage are rejected. Optional positive `lifetime_km` is provenance and may differ across independent fleets. See the [lifecycle contract and cost reference](lifecycle.en.md).
+
 | Field | Unit / type | Requirement |
 |---|---|---|
 | `id` | Text | Required; globally unique across all input files |

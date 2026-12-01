@@ -1,6 +1,6 @@
 # Abatement Budget · 减碳措施预算优化器
 
-[English / US examples](README.en.md) · 中文 · 版本 0.2.0
+[English / US examples](README.en.md) · 中文 · 版本 0.3.0
 
 把一张车队措施清单变成可审查的投资组合。预算模式回答“这笔前期预算最多减多少碳”；目标模式回答“减够这些碳，最低需要多少全周期净成本”。两种模式分别精确求解。
 
@@ -72,6 +72,21 @@ python -m abatement_budget target examples/powertrains.csv --target 45 --budget 
 `powertrain`、`baseline_powertrain`、`cost_scope` 和核算边界随选中措施一起导出，便于追溯每项方案。PHEV 使用阶段应由上游分别核算燃油和用电，混合动力的节能收益不能再作为另一组独立叠加。不要将这张“整队更新”示例与另一张已含同一车辆更新收益的清单直接相加。
 
 ## 口径与互斥组
+
+### 全生命周期输入（v0.3）
+
+新增 [完整生命周期契约与成本说明](docs/lifecycle.md)。CSV 声明任何生命周期字段后，所有行的排放基础、边界、回收分配、能源因子范围和完整性必须全部填写且一致；运行阶段不能混入完整生命周期，缺项或截短寿命会被拒绝。旧输入所有字段均省略时仍支持，但图表明确标注口径未声明。
+
+![全生命周期中国车队合成示例](examples/expected-lifecycle-cn-budget/budget-curve.svg)
+
+`examples/lifecycle-cn.csv` 和 `examples/lifecycle-us.csv` 分别提供 CNY/USD 的燃油、纯电、HEV、PHEV 合成方案，显式包括与生产对应的购车、配送、充电、使用、维护、更换、报废费用及货币残值。净成本已经包含这些项目，只计一次；预算优化不推算缺失购车或电池价格。碳回收抵扣与货币残值分别核算。
+
+```bash
+python -m abatement_budget budget examples/lifecycle-cn.csv --budget 300000 --output-dir results/lifecycle-cn-budget
+python -m abatement_budget target examples/lifecycle-cn.csv --target 100 --budget 300000 --output-dir results/lifecycle-cn-target
+```
+
+预算模式选 BEV，180 吨、净节省 10,000 元；100 吨目标模式选 HEV，100 吨、净节省 30,000 元。示例为 15 年、10 辆车、每辆 300,000 km 的自定义完整边界假设，不是实车报价或认证 LCA。
 
 每组可以不选，最多选一项。跨组减排及成本必须可相加；存在重叠影响时，先评估组合方案，并将其作为同一互斥组中的一个备选项。软件无法从一张 CSV 判断真实措施是否相互独立。
 

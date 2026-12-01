@@ -1,0 +1,201 @@
+{
+  "schema_version": 1,
+  "mode": "target",
+  "budget": 150000.0,
+  "target_t": 100.0,
+  "feasible": true,
+  "reason": null,
+  "currency": "USD",
+  "currency_year": "2024",
+  "evaluation_years": "15",
+  "max_achievable_abatement_t": 180.0,
+  "units": {
+    "abatement": "t CO2e",
+    "cost": "USD",
+    "cost_per_t": "USD/t CO2e"
+  },
+  "method": "exact Decimal 3D Pareto dynamic programming",
+  "pareto_state_count": 5,
+  "best": {
+    "selected_ids": [
+      "life-us-hev"
+    ],
+    "selected_measures": [
+      {
+        "id": "life-us-hev",
+        "group": "US lifecycle fleet replacement",
+        "name": "Non-plug-in hybrid lifecycle alternative",
+        "upfront_cost": 80000.0,
+        "net_cost": -20000.0,
+        "abatement_t": 100.0,
+        "scenario_id": "life-us-hev-demo",
+        "vehicle_count": "10",
+        "evaluation_years": "15",
+        "currency": "USD",
+        "currency_year": "2024",
+        "data_status": "Synthetic example",
+        "powertrain": "HEV",
+        "baseline_powertrain": "ICE",
+        "emissions_basis": "cradle_to_grave",
+        "lifecycle_boundary_id": "vehicle-fuel-cradle-to-grave-v1",
+        "lifecycle_allocation_method": "cutoff",
+        "lifecycle_energy_factor_scope": "well_to_wheel",
+        "lifecycle_coverage": "complete",
+        "lifetime_km": "300000",
+        "lifecycle_source": "Original synthetic whole-life fleet assumptions v0.3",
+        "functional_basis": "10 vehicles each 300000 km over 15 years with the same passenger service",
+        "cost_vehicle_acquisition": "80000",
+        "cost_distribution": "0",
+        "cost_charging_infrastructure": "0",
+        "cost_energy_use": "-120000",
+        "cost_maintenance": "8000",
+        "cost_replacements": "10000",
+        "cost_end_of_life": "2000",
+        "cost_residual_value_change": "0",
+        "cost_scope": "Whole-measure incremental vehicle acquisition plus distribution charging energy maintenance replacements disposal minus monetary residual change"
+      }
+    ],
+    "upfront_cost": 80000.0,
+    "budget_remaining": 70000.0,
+    "net_cost": -20000.0,
+    "abatement_t": 100.0,
+    "cost_per_t": -200.0
+  },
+  "alternatives": [
+    {
+      "selected_ids": [
+        "life-us-phev"
+      ],
+      "selected_measures": [
+        {
+          "id": "life-us-phev",
+          "group": "US lifecycle fleet replacement",
+          "name": "Plug-in hybrid lifecycle alternative",
+          "upfront_cost": 110000.0,
+          "net_cost": -15000.0,
+          "abatement_t": 130.0,
+          "scenario_id": "life-us-phev-demo",
+          "vehicle_count": "10",
+          "evaluation_years": "15",
+          "currency": "USD",
+          "currency_year": "2024",
+          "data_status": "Synthetic example",
+          "powertrain": "PHEV",
+          "baseline_powertrain": "ICE",
+          "emissions_basis": "cradle_to_grave",
+          "lifecycle_boundary_id": "vehicle-fuel-cradle-to-grave-v1",
+          "lifecycle_allocation_method": "cutoff",
+          "lifecycle_energy_factor_scope": "well_to_wheel",
+          "lifecycle_coverage": "complete",
+          "lifetime_km": "300000",
+          "lifecycle_source": "Original synthetic whole-life fleet assumptions v0.3",
+          "functional_basis": "10 vehicles each 300000 km over 15 years with the same passenger service",
+          "cost_vehicle_acquisition": "105000",
+          "cost_distribution": "0",
+          "cost_charging_infrastructure": "5000",
+          "cost_energy_use": "-150000",
+          "cost_maintenance": "8000",
+          "cost_replacements": "15000",
+          "cost_end_of_life": "2000",
+          "cost_residual_value_change": "0",
+          "cost_scope": "Whole-measure incremental vehicle acquisition plus distribution charging energy maintenance replacements disposal minus monetary residual change"
+        }
+      ],
+      "upfront_cost": 110000.0,
+      "budget_remaining": 40000.0,
+      "net_cost": -15000.0,
+      "abatement_t": 130.0,
+      "cost_per_t": -115.38461538461539
+    },
+    {
+      "selected_ids": [
+        "life-us-bev"
+      ],
+      "selected_measures": [
+        {
+          "id": "life-us-bev",
+          "group": "US lifecycle fleet replacement",
+          "name": "Battery electric lifecycle alternative",
+          "upfront_cost": 150000.0,
+          "net_cost": -10000.0,
+          "abatement_t": 180.0,
+          "scenario_id": "life-us-bev-demo",
+          "vehicle_count": "10",
+          "evaluation_years": "15",
+          "currency": "USD",
+          "currency_year": "2024",
+          "data_status": "Synthetic example",
+          "powertrain": "BEV",
+          "baseline_powertrain": "ICE",
+          "emissions_basis": "cradle_to_grave",
+          "lifecycle_boundary_id": "vehicle-fuel-cradle-to-grave-v1",
+          "lifecycle_allocation_method": "cutoff",
+          "lifecycle_energy_factor_scope": "well_to_wheel",
+          "lifecycle_coverage": "complete",
+          "lifetime_km": "300000",
+          "lifecycle_source": "Original synthetic whole-life fleet assumptions v0.3",
+          "functional_basis": "10 vehicles each 300000 km over 15 years with the same passenger service",
+          "cost_vehicle_acquisition": "140000",
+          "cost_distribution": "0",
+          "cost_charging_infrastructure": "10000",
+          "cost_energy_use": "-195000",
+          "cost_maintenance": "8000",
+          "cost_replacements": "25000",
+          "cost_end_of_life": "2000",
+          "cost_residual_value_change": "0",
+          "cost_scope": "Whole-measure incremental vehicle acquisition plus distribution charging energy maintenance replacements disposal minus monetary residual change"
+        }
+      ],
+      "upfront_cost": 150000.0,
+      "budget_remaining": 0.0,
+      "net_cost": -10000.0,
+      "abatement_t": 180.0,
+      "cost_per_t": -55.55555555555556
+    }
+  ],
+  "assumptions": [
+    "Across-group effects are additive; at most one measure per group.",
+    "Net cost includes upfront cost. Future savings never offset upfront budget.",
+    "Alternatives are non-dominated states, not every feasible subset.",
+    "Amounts are undiscounted in one currency year; no automatic currency conversion.",
+    "t CO2e always means metric tonnes (1 t = 1000 kg), never US short tons.",
+    "Lifecycle completeness is an input declaration under its stated boundary, not independent inventory verification. Costs are supplied whole-measure totals; no missing vehicle or replacement costs are inferred."
+  ],
+  "emissions_accounting": {
+    "declared": true,
+    "emissions_basis": "cradle_to_grave",
+    "lifecycle_boundary_id": "vehicle-fuel-cradle-to-grave-v1",
+    "lifecycle_allocation_method": "cutoff",
+    "lifecycle_energy_factor_scope": "well_to_wheel",
+    "lifecycle_coverage": "complete",
+    "source_references": [
+      {
+        "measure_id": "life-us-ice",
+        "scenario_id": "life-us-ice-demo",
+        "source": "Original synthetic whole-life fleet assumptions v0.3"
+      },
+      {
+        "measure_id": "life-us-hev",
+        "scenario_id": "life-us-hev-demo",
+        "source": "Original synthetic whole-life fleet assumptions v0.3"
+      },
+      {
+        "measure_id": "life-us-phev",
+        "scenario_id": "life-us-phev-demo",
+        "source": "Original synthetic whole-life fleet assumptions v0.3"
+      },
+      {
+        "measure_id": "life-us-bev",
+        "scenario_id": "life-us-bev-demo",
+        "source": "Original synthetic whole-life fleet assumptions v0.3"
+      }
+    ],
+    "lifetime_km_by_measure": {
+      "life-us-ice": "300000",
+      "life-us-hev": "300000",
+      "life-us-phev": "300000",
+      "life-us-bev": "300000"
+    },
+    "label": "Emissions basis: cradle-to-grave; coverage complete under declared scope"
+  }
+}

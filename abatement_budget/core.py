@@ -16,6 +16,8 @@ from .i18n import localize_error
 
 D = Decimal
 ZERO = D(0)
+LIFECYCLE_FIELDS = ("emissions_basis", "lifecycle_boundary_id", "lifecycle_allocation_method",
+                    "lifecycle_energy_factor_scope", "lifecycle_coverage")
 
 
 class InputError(ValueError):
@@ -83,6 +85,52 @@ class Measure:
                    metadata=metadata)
 
 
+def emissions_accounting(measures: Iterable[Measure]) -> dict:
+    """Validate declared accounting metadata without reconstructing an LCA.
+
+    Legacy measures with every lifecycle field omitted remain unclassified.
+    Once a lifecycle/basis header is declared, every row must supply all five
+    compatibility keys. Lifetime distances are provenance, not a grouping key.
+    """
+    items = list(measures)
+    declared = any(key == "emissions_basis" or key == "lifetime_km" or key.startswith("lifecycle_")
+                   for item in items for key in item.metadata)
+    references = [{"measure_id": item.id, "scenario_id": item.metadata.get("scenario_id") or item.id,
+                   "source": item.metadata.get("lifecycle_source") or item.metadata.get("source") or None}
+                  for item in items]
+    result = {"declared": declared, **{key: None for key in LIFECYCLE_FIELDS},
+              "source_references": references,
+              "lifetime_km_by_measure": {item.id: item.metadata["lifetime_km"] for item in items
+                                          if item.metadata.get("lifetime_km")}}
+    if not declared:
+        return result
+    for item in items:
+        for key in LIFECYCLE_FIELDS:
+            value = item.metadata.get(key)
+            if not isinstance(value, str) or not value.strip():
+                raise InputError(f"{item.id}.{key}: 声明生命周期口径后，所有行必须完整填写五项口径字段")
+        for key in ("currency", "currency_year", "evaluation_years"):
+            if not item.metadata.get(key):
+                raise InputError(f"{item.id}.{key}: 声明生命周期口径后必须提供币种、币值年和评价年数")
+        basis = item.metadata["emissions_basis"]
+        if basis not in {"operational", "cradle_to_grave"}:
+            raise InputError(f"{item.id}.emissions_basis: 仅接受 operational 或 cradle_to_grave；不接受观察期作为完整生命周期")
+        if item.metadata["lifecycle_coverage"] != "complete":
+            raise InputError(f"{item.id}.lifecycle_coverage: 必须为 complete；不接受缺项或截短观察期")
+        if item.metadata["lifecycle_energy_factor_scope"] not in {"well_to_wheel", "split"}:
+            raise InputError(f"{item.id}.lifecycle_energy_factor_scope: 仅接受 well_to_wheel 或 split")
+        allowed_allocation = {"cutoff", "avoided_burden"} if basis == "cradle_to_grave" else {"not_applicable"}
+        if item.metadata["lifecycle_allocation_method"] not in allowed_allocation:
+            raise InputError(f"{item.id}.lifecycle_allocation_method: 生命周期接受 cutoff 或 avoided_burden；operational 使用 not_applicable")
+        if "lifetime_km" in item.metadata:
+            number(item.metadata["lifetime_km"], f"{item.id}.lifetime_km", positive=True)
+    for key in LIFECYCLE_FIELDS:
+        if len({item.metadata[key] for item in items}) != 1:
+            raise InputError(f"{key}: 所有措施须使用相同且完整的口径（不可混用或部分缺失）")
+        result[key] = items[0].metadata[key]
+    return result
+
+
 def validate_measures(measures: Iterable[Measure]) -> list[Measure]:
     items = list(measures)
     if not items:
@@ -103,6 +151,7 @@ def validate_measures(measures: Iterable[Measure]) -> list[Measure]:
             normalized = [D(v) if v else "" for v in normalized]
         if len(set(normalized)) > 1:
             raise InputError(f"{key}: 所有措施须使用相同且完整的口径（不可混用或部分缺失）")
+    emissions_accounting(items)
     return items
 
 
@@ -231,4 +280,5 @@ def optimize(measures: Iterable[Measure], *, mode: str, budget=None, target=None
             "reason": None if feasible else "在给定前期预算及互斥约束下，最大可达减排量低于目标",
             "currency": items[0].metadata.get("currency") or "unspecified",
             "evaluation_years": items[0].metadata.get("evaluation_years") or None,
-            "currency_year": items[0].metadata.get("currency_year") or None}
+            "currency_year": items[0].metadata.get("currency_year") or None,
+            "emissions_accounting": emissions_accounting(items)}

@@ -113,6 +113,39 @@
     "Net cost includes upfront cost. Future savings never offset upfront budget.",
     "Alternatives are non-dominated states, not every feasible subset.",
     "Amounts are undiscounted in one currency year; no automatic currency conversion.",
-    "t CO2e always means metric tonnes (1 t = 1000 kg), never US short tons."
-  ]
+    "t CO2e always means metric tonnes (1 t = 1000 kg), never US short tons.",
+    "Lifecycle completeness is an input declaration under its stated boundary, not independent inventory verification. Costs are supplied whole-measure totals; no missing vehicle or replacement costs are inferred."
+  ],
+  "emissions_accounting": {
+    "declared": false,
+    "emissions_basis": null,
+    "lifecycle_boundary_id": null,
+    "lifecycle_allocation_method": null,
+    "lifecycle_energy_factor_scope": null,
+    "lifecycle_coverage": null,
+    "source_references": [
+      {
+        "measure_id": "us-ice",
+        "scenario_id": "us-ice-fleet-demo",
+        "source": null
+      },
+      {
+        "measure_id": "us-hev",
+        "scenario_id": "us-hev-fleet-demo",
+        "source": null
+      },
+      {
+        "measure_id": "us-phev",
+        "scenario_id": "us-phev-fleet-demo",
+        "source": null
+      },
+      {
+        "measure_id": "us-bev",
+        "scenario_id": "us-bev-fleet-demo",
+        "source": null
+      }
+    ],
+    "lifetime_km_by_measure": {},
+    "label": "Emissions basis: not declared (legacy input); no full-lifecycle claim"
+  }
 }

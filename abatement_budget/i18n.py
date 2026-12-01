@@ -3,6 +3,12 @@ from __future__ import annotations
 
 
 _ENGLISH = {
+    "声明生命周期口径后必须提供币种、币值年和评价年数": "declared lifecycle accounting requires currency, currency year and evaluation years",
+    "声明生命周期口径后，所有行必须完整填写五项口径字段": "once lifecycle accounting is declared, every row must provide all five accounting fields",
+    "仅接受 operational 或 cradle_to_grave；不接受观察期作为完整生命周期": "expected operational or cradle_to_grave; an observation period is not a complete lifecycle",
+    "必须为 complete；不接受缺项或截短观察期": "must be complete; incomplete or truncated observation periods are not accepted",
+    "仅接受 well_to_wheel 或 split": "expected well_to_wheel or split",
+    "生命周期接受 cutoff 或 avoided_burden；operational 使用 not_applicable": "cradle_to_grave requires cutoff or avoided_burden; operational requires not_applicable",
     "必须是有限数字": "must be a finite number",
     "不得为负数": "must not be negative",
     "必须大于零": "must be greater than zero",

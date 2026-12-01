@@ -1,0 +1,6 @@
+﻿budget,max_abatement_t,upfront_cost,net_cost,selected_ids
+0,0,0,0,
+100000,50,100000,-10000,life-cn-ice
+180000,100,180000,-30000,life-cn-hev
+240000,130,240000,-20000,life-cn-phev
+300000,180,300000,-10000,life-cn-bev

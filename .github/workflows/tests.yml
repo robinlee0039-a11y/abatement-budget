@@ -22,3 +22,5 @@ jobs:
       - run: python -m abatement_budget target examples/powertrains.csv --target 45 --budget 300000 --output-dir results/powertrains-target
       - run: python -m abatement_budget --lang en budget examples/us-fleet.csv --budget 150000 --output-dir results/us-budget
       - run: python -m abatement_budget --lang en target examples/us-fleet.csv --target 40 --budget 150000 --output-dir results/us-target
+      - run: python -m abatement_budget --lang en budget examples/lifecycle-us.csv --budget 150000 --output-dir results/lifecycle-us-budget
+      - run: python -m abatement_budget --lang zh target examples/lifecycle-cn.csv --target 100 --budget 300000 --output-dir results/lifecycle-cn-target

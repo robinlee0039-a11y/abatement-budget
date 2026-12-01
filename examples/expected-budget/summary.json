@@ -268,6 +268,44 @@
     "Across-group effects are additive; at most one measure per group.",
     "Net cost includes upfront cost. Future savings never offset upfront budget.",
     "Alternatives are non-dominated states, not every feasible subset.",
-    "Amounts are undiscounted in one currency year; no automatic currency conversion."
-  ]
+    "Amounts are undiscounted in one currency year; no automatic currency conversion.",
+    "生命周期完整性仅指输入声明范围，不代表独立盘查认证；整项成本由输入提供，不推算缺失车辆或更换成本。"
+  ],
+  "emissions_accounting": {
+    "declared": false,
+    "emissions_basis": null,
+    "lifecycle_boundary_id": null,
+    "lifecycle_allocation_method": null,
+    "lifecycle_energy_factor_scope": null,
+    "lifecycle_coverage": null,
+    "source_references": [
+      {
+        "measure_id": "tires",
+        "scenario_id": "urban-sedan",
+        "source": null
+      },
+      {
+        "measure_id": "lightweight",
+        "scenario_id": "urban-sedan",
+        "source": null
+      },
+      {
+        "measure_id": "routes",
+        "scenario_id": "delivery",
+        "source": null
+      },
+      {
+        "measure_id": "powertrain",
+        "scenario_id": "delivery",
+        "source": null
+      },
+      {
+        "measure_id": "tuning",
+        "scenario_id": "official",
+        "source": null
+      }
+    ],
+    "lifetime_km_by_measure": {},
+    "label": "排放口径：旧格式未声明；不据此声称完整生命周期减排"
+  }
 }

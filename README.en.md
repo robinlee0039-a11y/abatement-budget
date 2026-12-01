@@ -1,6 +1,6 @@
 # Abatement Budget
 
-[中文](README.md) · English · version 0.2.0
+[中文](README.md) · English · version 0.3.0
 
 An exact, offline fleet investment optimizer. Maximize cumulative carbon abatement within an upfront spending cap, or minimize whole-life net cost while meeting an abatement target. The two objectives are solved separately.
 
@@ -53,6 +53,21 @@ Full expected outputs are in [expected-us-budget](examples/expected-us-budget) a
 **`t CO2e` always means a metric tonne: 1 t = 1,000 kg. It never means a US short ton.** Feed vehicle emissions in metric tonnes after any upstream US-unit conversion. The optimizer does not accept mpg or gallons directly; US gallons, miles and kWh are handled in the upstream vehicle calculation. HEV has no externally purchased electricity; PHEV must include both externally purchased fuel and electricity upstream.
 
 ## Decision rules and comparability
+
+### Complete lifecycle measures (v0.3)
+
+[The lifecycle contract and cost reference](docs/lifecycle.en.md) defines five accounting fields that become mandatory and identical across all rows once any lifecycle field is declared. Operational-only and cradle-to-grave savings cannot be mixed; incomplete or shortened-lifetime declarations are rejected. Legacy files with every lifecycle field omitted still run and are labeled as unclassified.
+
+![US complete-lifecycle synthetic fleet example](examples/expected-lifecycle-us-budget/budget-curve.svg)
+
+`examples/lifecycle-us.csv` and `examples/lifecycle-cn.csv` disclose whole-life ICE, BEV, HEV and PHEV assumptions, including vehicle acquisition associated with production, distribution, charging, use, maintenance, replacements, disposal and monetary residual changes. Totals already include these costs once. Missing vehicle/battery prices are never inferred. Carbon recycling credits and monetary residual values remain separate.
+
+```bash
+python -m abatement_budget --lang en budget examples/lifecycle-us.csv --budget 150000 --output-dir results/lifecycle-us-budget
+python -m abatement_budget --lang en target examples/lifecycle-us.csv --target 100 --budget 150000 --output-dir results/lifecycle-us-target
+```
+
+The budget optimum is BEV, 180 metric tonnes with USD 10,000 net savings. The 100-tonne target selects HEV, 100 metric tonnes with USD 20,000 net savings. Both use a synthetic 15-year, 10-vehicle, 300,000-km-per-vehicle common service basis; none is a real quotation or certified LCA.
 
 Each group permits at most one option, including the option to skip the entire group. Effects and costs across groups must be additive. If measures overlap, assess a combined option and place it in the same group instead of adding their individual savings.
 

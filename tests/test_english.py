@@ -107,8 +107,10 @@ class EnglishUsTests(unittest.TestCase):
         zh = report_dict(result, measures)
         en = report_dict(result, measures, language="en")
         self.assertEqual(set(zh), set(en))
-        for key in set(zh) - {"assumptions", "reason"}:
+        for key in set(zh) - {"assumptions", "reason", "emissions_accounting"}:
             self.assertEqual(zh[key], en[key], key)
+        self.assertEqual({k: v for k, v in zh["emissions_accounting"].items() if k != "label"},
+                         {k: v for k, v in en["emissions_accounting"].items() if k != "label"})
 
 
 if __name__ == "__main__":
