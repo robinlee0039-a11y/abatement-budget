@@ -1,0 +1,6 @@
+﻿budget,max_abatement_t,upfront_cost,net_cost,selected_ids
+0,0,0,0,
+50000,20,50000,-5000,us-ice
+80000,40,80000,-12000,us-hev
+110000,55,110000,-10000,us-phev
+150000,75,150000,-3000,us-bev

@@ -8,6 +8,7 @@ from html import escape
 from pathlib import Path
 
 from .core import Plan, rank_key
+from .i18n import localize_error
 
 
 def plain(value):
@@ -36,10 +37,10 @@ def plan_dict(plan: Plan, measures, budget):
             "cost_per_t": plan.net_cost / plan.abatement_t if plan.abatement_t else None}
 
 
-def report_dict(result, measures, alternatives=5):
+def report_dict(result, measures, alternatives=5, *, language="zh"):
     keys = ("mode", "budget", "target_t", "feasible", "reason", "currency", "currency_year",
             "evaluation_years", "max_achievable_abatement_t")
-    return plain({"schema_version": 1, **{k: result[k] for k in keys},
+    report = plain({"schema_version": 1, **{k: result[k] for k in keys},
                   "units": {"abatement": "t CO2e", "cost": result["currency"],
                             "cost_per_t": f'{result["currency"]}/t CO2e'},
                   "method": "exact Decimal 3D Pareto dynamic programming",
@@ -51,6 +52,10 @@ def report_dict(result, measures, alternatives=5):
                                   "Net cost includes upfront cost. Future savings never offset upfront budget.",
                                   "Alternatives are non-dominated states, not every feasible subset.",
                                   "Amounts are undiscounted in one currency year; no automatic currency conversion."]})
+    report["reason"] = localize_error(result["reason"], language)
+    if language == "en":
+        report["assumptions"].append("t CO2e always means metric tonnes (1 t = 1000 kg), never US short tons.")
+    return report
 
 
 def write_json(path, data):
@@ -97,18 +102,27 @@ def write_curve_csv(path, rows):
         writer.writerows(rows)
 
 
-def write_curve_svg(path, rows, currency, period):
+def write_curve_svg(path, rows, currency, period, *, language="zh"):
+    english = language == "en"
+    title = "Find more abatement within your budget" if english else "同一笔预算，找到更多减排"
+    alt = "Upfront spending cap and maximum cumulative abatement" if english else "预算上限与最大可达减排量阶梯图"
+    subtitle = (f"Maximum cumulative abatement · {period or 'unspecified'}-year evaluation · {currency}"
+                if english else f"最大累计减排 · {period or '未指定'} 年评价期 · 金额单位 {currency}")
+    y_label = "Abatement / metric tonnes CO2e" if english else "累计减排 / t CO₂e"
+    x_label = f"Upfront spending cap / {currency}" if english else "前期预算上限"
+    footer = ("One option per group · Future savings do not offset upfront spending · 1 tonne = 1000 kg"
+              if english else "输入措施清单 · 每个互斥组最多选一项 · 未来节省不抵扣前期预算")
     width, height, left, top, plot_w, plot_h = 1000, 610, 96, 148, 820, 350
     xmax = max(float(r["budget"]) for r in rows) or 1
     ymax = max(float(r["max_abatement_t"]) for r in rows) * 1.15 or 1
     x = lambda v: left + float(v) / xmax * plot_w
     y = lambda v: top + plot_h - float(v) / ymax * plot_h
-    parts = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-label="预算上限与最大可达减排量阶梯图">',
+    parts = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-label="{escape(alt)}">',
              '<rect width="1000" height="610" fill="#f4f7f5"/>',
              '<style>text{font-family:Arial,"Microsoft YaHei",sans-serif;fill:#173d32}.title{font-size:30px;font-weight:700}.label{font-size:15px}.small{font-size:13px}</style>',
              '<text x="96" y="57" class="small" fill="#34775f">ABATEMENT BUDGET / EXACT OPTIMIZATION</text>',
-             '<text x="96" y="101" class="title">同一笔预算，找到更多减排</text>',
-             f'<text x="96" y="128" class="label">最大累计减排 · {escape(str(period or "未指定"))} 年评价期 · 金额单位 {escape(currency)}</text>']
+             f'<text x="96" y="101" class="title">{escape(title)}</text>',
+             f'<text x="96" y="128" class="label">{escape(subtitle)}</text>']
     for i in range(6):
         val = ymax * i / 5
         yy = y(val)
@@ -121,9 +135,11 @@ def write_curve_svg(path, rows, currency, period):
         path_data += f' H {x(row["budget"]):.2f} V {y(row["max_abatement_t"]):.2f}'
     parts.append(f'<path d="{path_data}" fill="none" stroke="#187459" stroke-width="4"/>')
     for row in rows:
-        parts.append(f'<circle cx="{x(row["budget"]):.2f}" cy="{y(row["max_abatement_t"]):.2f}" r="4" fill="#187459"><title>预算 {row["budget"]}；最大减排 {row["max_abatement_t"]} t CO2e；{escape(row["selected_ids"])}</title></circle>')
-    parts += ['<text x="22" y="325" transform="rotate(-90 22 325)" text-anchor="middle" class="label">累计减排 / t CO₂e</text>',
-              '<text x="506" y="554" text-anchor="middle" class="label">前期预算上限</text>',
-              '<text x="96" y="588" class="small">输入措施清单 · 每个互斥组最多选一项 · 未来节省不抵扣前期预算</text>', '</svg>']
+        tooltip = (f'Budget {row["budget"]}; maximum abatement {row["max_abatement_t"]} metric tonnes CO2e; {row["selected_ids"]}'
+                   if english else f'预算 {row["budget"]}；最大减排 {row["max_abatement_t"]} t CO2e；{row["selected_ids"]}')
+        parts.append(f'<circle cx="{x(row["budget"]):.2f}" cy="{y(row["max_abatement_t"]):.2f}" r="4" fill="#187459"><title>{escape(tooltip)}</title></circle>')
+    parts += [f'<text x="22" y="325" transform="rotate(-90 22 325)" text-anchor="middle" class="label">{escape(y_label)}</text>',
+              f'<text x="506" y="554" text-anchor="middle" class="label">{escape(x_label)}</text>',
+              f'<text x="96" y="588" class="small">{escape(footer)}</text>', '</svg>']
     Path(path).parent.mkdir(parents=True, exist_ok=True)
     Path(path).write_text("\n".join(parts), encoding="utf-8")

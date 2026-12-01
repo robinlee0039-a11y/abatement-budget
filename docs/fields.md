@@ -1,5 +1,7 @@
 # CSV 和结果字段
 
+[English](fields.en.md) · 中文。`--lang en` 切换帮助、提示及图表；JSON/CSV 字段名不变。`abatement_t` 始终使用公吨（1000 kg），不是美国短吨；美元数据可填 `currency=USD`，并统一 `currency_year`。
+
 编码为 UTF-8（接受 BOM），第一行为表头，每行一项措施。金额和减排量用十进制数字，不能带千位逗号、货币符号、NaN 或 Infinity。
 
 | 字段 | 单位 / 类型 | 规则 |

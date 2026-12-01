@@ -1,5 +1,7 @@
 # Abatement Budget · 减碳措施预算优化器
 
+[English / US examples](README.en.md) · 中文 · 版本 0.2.0
+
 把一张车队措施清单变成可审查的投资组合。预算模式回答“这笔前期预算最多减多少碳”；目标模式回答“减够这些碳，最低需要多少全周期净成本”。两种模式分别精确求解。
 
 Python 3.11+，运行仅使用标准库，安装完成后演示、计算、CSV/JSON 报告和 SVG 图均可离线运行。MIT 许可证。
@@ -15,6 +17,8 @@ python -m abatement_budget budget examples/measures.csv --budget 12000 --output-
 python -m abatement_budget target examples/measures.csv --target 22 --budget 12000 --output-dir results/target
 python -m unittest discover -s tests -v
 ```
+
+英文帮助、错误提示、不可行原因及图表可使用 `--lang en`；默认保持中文。美国示例 `examples/us-fleet.csv` 覆盖燃油、纯电、HEV 和 PHEV，使用 USD、2024 币值年及整队公吨减排。`t CO2e` 恒为 1,000 kg 的公吨，不是美国短吨；不自动进行汇率或通胀换算。完整说明见 [英文 README](README.en.md) 与 [英文字段规范](docs/fields.en.md)。
 
 也可安装命令行入口：
 

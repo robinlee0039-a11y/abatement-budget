@@ -12,6 +12,8 @@ from decimal import Decimal, InvalidOperation, localcontext
 from pathlib import Path
 from typing import Iterable
 
+from .i18n import localize_error
+
 D = Decimal
 ZERO = D(0)
 
@@ -19,9 +21,15 @@ ZERO = D(0)
 class InputError(ValueError):
     """A contextual validation error in a measure or query."""
 
+    def localized(self, language="zh"):
+        return localize_error(self, language)
+
 
 class StateLimitError(RuntimeError):
     """Exact search exceeded a caller-specified resource limit."""
+
+    def localized(self, language="zh"):
+        return localize_error(self, language)
 
 
 def number(value, label: str, *, nonnegative=False, positive=False) -> Decimal:

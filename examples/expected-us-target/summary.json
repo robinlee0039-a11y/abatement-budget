@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "mode": "target",
+  "budget": 150000.0,
+  "target_t": 40.0,
+  "feasible": true,
+  "reason": null,
+  "currency": "USD",
+  "currency_year": "2024",
+  "evaluation_years": "5",
+  "max_achievable_abatement_t": 75.0,
+  "units": {
+    "abatement": "t CO2e",
+    "cost": "USD",
+    "cost_per_t": "USD/t CO2e"
+  },
+  "method": "exact Decimal 3D Pareto dynamic programming",
+  "pareto_state_count": 5,
+  "best": {
+    "selected_ids": [
+      "us-hev"
+    ],
+    "selected_measures": [
+      {
+        "id": "us-hev",
+        "group": "US fleet replacement",
+        "name": "Non-plug-in hybrid vehicle replacement",
+        "upfront_cost": 80000.0,
+        "net_cost": -12000.0,
+        "abatement_t": 40.0,
+        "scenario_id": "us-hev-fleet-demo",
+        "vehicle_count": "10",
+        "evaluation_years": "5",
+        "currency": "USD",
+        "currency_year": "2024",
+        "data_status": "Synthetic example",
+        "powertrain": "HEV",
+        "baseline_powertrain": "ICE",
+        "energy_boundary": "manufacturing+use-phase",
+        "cost_scope": "Whole-fleet incremental vehicle and charging capital plus five-year energy maintenance and resale"
+      }
+    ],
+    "upfront_cost": 80000.0,
+    "budget_remaining": 70000.0,
+    "net_cost": -12000.0,
+    "abatement_t": 40.0,
+    "cost_per_t": -300.0
+  },
+  "alternatives": [
+    {
+      "selected_ids": [
+        "us-phev"
+      ],
+      "selected_measures": [
+        {
+          "id": "us-phev",
+          "group": "US fleet replacement",
+          "name": "Plug-in hybrid vehicle replacement",
+          "upfront_cost": 110000.0,
+          "net_cost": -10000.0,
+          "abatement_t": 55.0,
+          "scenario_id": "us-phev-fleet-demo",
+          "vehicle_count": "10",
+          "evaluation_years": "5",
+          "currency": "USD",
+          "currency_year": "2024",
+          "data_status": "Synthetic example",
+          "powertrain": "PHEV",
+          "baseline_powertrain": "ICE",
+          "energy_boundary": "manufacturing+use-phase",
+          "cost_scope": "Whole-fleet incremental vehicle and charging capital plus five-year energy maintenance and resale"
+        }
+      ],
+      "upfront_cost": 110000.0,
+      "budget_remaining": 40000.0,
+      "net_cost": -10000.0,
+      "abatement_t": 55.0,
+      "cost_per_t": -181.8181818181818
+    },
+    {
+      "selected_ids": [
+        "us-bev"
+      ],
+      "selected_measures": [
+        {
+          "id": "us-bev",
+          "group": "US fleet replacement",
+          "name": "Battery electric vehicle replacement including charging",
+          "upfront_cost": 150000.0,
+          "net_cost": -3000.0,
+          "abatement_t": 75.0,
+          "scenario_id": "us-bev-fleet-demo",
+          "vehicle_count": "10",
+          "evaluation_years": "5",
+          "currency": "USD",
+          "currency_year": "2024",
+          "data_status": "Synthetic example",
+          "powertrain": "BEV",
+          "baseline_powertrain": "ICE",
+          "energy_boundary": "manufacturing+use-phase",
+          "cost_scope": "Whole-fleet incremental vehicle and charging capital plus five-year energy maintenance and resale"
+        }
+      ],
+      "upfront_cost": 150000.0,
+      "budget_remaining": 0.0,
+      "net_cost": -3000.0,
+      "abatement_t": 75.0,
+      "cost_per_t": -40.0
+    }
+  ],
+  "assumptions": [
+    "Across-group effects are additive; at most one measure per group.",
+    "Net cost includes upfront cost. Future savings never offset upfront budget.",
+    "Alternatives are non-dominated states, not every feasible subset.",
+    "Amounts are undiscounted in one currency year; no automatic currency conversion.",
+    "t CO2e always means metric tonnes (1 t = 1000 kg), never US short tons."
+  ]
+}

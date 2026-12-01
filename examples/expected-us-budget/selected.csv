@@ -1,0 +1,2 @@
+﻿id,group,name,upfront_cost,net_cost,abatement_t,scenario_id,vehicle_count,evaluation_years,currency,baseline_powertrain,cost_scope,currency_year,data_status,energy_boundary,powertrain
+us-bev,US fleet replacement,Battery electric vehicle replacement including charging,150000,-3000,75,us-bev-fleet-demo,10,5,USD,ICE,Whole-fleet incremental vehicle and charging capital plus five-year energy maintenance and resale,2024,Synthetic example,manufacturing+use-phase,BEV
