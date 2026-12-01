@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "abatement-budget"
+version = "1.0.0"
+description = "Exact grouped fleet carbon-abatement budget and target optimizer"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+authors = [{name = "Abatement Budget contributors"}]
+keywords = ["carbon", "abatement", "fleet", "optimization"]
+classifiers = ["Programming Language :: Python :: 3", "License :: OSI Approved :: MIT License"]
+dependencies = []
+
+[project.scripts]
+abatement-budget = "abatement_budget.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["abatement_budget*"]

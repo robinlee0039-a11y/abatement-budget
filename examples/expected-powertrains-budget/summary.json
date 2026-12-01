@@ -1,0 +1,160 @@
+{
+  "schema_version": 1,
+  "mode": "budget",
+  "budget": 300000.0,
+  "target_t": null,
+  "feasible": true,
+  "reason": null,
+  "currency": "CNY",
+  "currency_year": "2025",
+  "evaluation_years": "5",
+  "max_achievable_abatement_t": 85.0,
+  "units": {
+    "abatement": "t CO2e",
+    "cost": "CNY",
+    "cost_per_t": "CNY/t CO2e"
+  },
+  "method": "exact Decimal 3D Pareto dynamic programming",
+  "pareto_state_count": 5,
+  "best": {
+    "selected_ids": [
+      "bev-update"
+    ],
+    "selected_measures": [
+      {
+        "id": "bev-update",
+        "group": "整队更新方案",
+        "name": "电车：纯电动车更新（含充电配套）",
+        "upfront_cost": 300000.0,
+        "net_cost": -5000.0,
+        "abatement_t": 85.0,
+        "scenario_id": "fleet-bev-update",
+        "vehicle_count": "10",
+        "evaluation_years": "5",
+        "currency": "CNY",
+        "currency_year": "2025",
+        "data_status": "合成示例",
+        "powertrain": "BEV",
+        "baseline_powertrain": "ICE",
+        "energy_boundary": "manufacturing+use-phase",
+        "evaluation_km_per_vehicle": "100000",
+        "cost_scope": "整队车辆更新及充电配套投入与全周期能源维护残值增量"
+      }
+    ],
+    "upfront_cost": 300000.0,
+    "budget_remaining": 0.0,
+    "net_cost": -5000.0,
+    "abatement_t": 85.0,
+    "cost_per_t": -58.8235294117647
+  },
+  "alternatives": [
+    {
+      "selected_ids": [
+        "phev-update"
+      ],
+      "selected_measures": [
+        {
+          "id": "phev-update",
+          "group": "整队更新方案",
+          "name": "混动车：插电混合动力更新",
+          "upfront_cost": 240000.0,
+          "net_cost": -15000.0,
+          "abatement_t": 60.0,
+          "scenario_id": "fleet-phev-update",
+          "vehicle_count": "10",
+          "evaluation_years": "5",
+          "currency": "CNY",
+          "currency_year": "2025",
+          "data_status": "合成示例",
+          "powertrain": "PHEV",
+          "baseline_powertrain": "ICE",
+          "energy_boundary": "manufacturing+use-phase",
+          "evaluation_km_per_vehicle": "100000",
+          "cost_scope": "整队车辆更新及充电配套投入与全周期能源维护残值增量"
+        }
+      ],
+      "upfront_cost": 240000.0,
+      "budget_remaining": 60000.0,
+      "net_cost": -15000.0,
+      "abatement_t": 60.0,
+      "cost_per_t": -250.0
+    },
+    {
+      "selected_ids": [
+        "hev-update"
+      ],
+      "selected_measures": [
+        {
+          "id": "hev-update",
+          "group": "整队更新方案",
+          "name": "混动车：非插电混合动力更新",
+          "upfront_cost": 180000.0,
+          "net_cost": -20000.0,
+          "abatement_t": 45.0,
+          "scenario_id": "fleet-hev-update",
+          "vehicle_count": "10",
+          "evaluation_years": "5",
+          "currency": "CNY",
+          "currency_year": "2025",
+          "data_status": "合成示例",
+          "powertrain": "HEV",
+          "baseline_powertrain": "ICE",
+          "energy_boundary": "manufacturing+use-phase",
+          "evaluation_km_per_vehicle": "100000",
+          "cost_scope": "整队车辆更新及配套投入与全周期能源维护残值增量"
+        }
+      ],
+      "upfront_cost": 180000.0,
+      "budget_remaining": 120000.0,
+      "net_cost": -20000.0,
+      "abatement_t": 45.0,
+      "cost_per_t": -444.44444444444446
+    },
+    {
+      "selected_ids": [
+        "ice-efficient"
+      ],
+      "selected_measures": [
+        {
+          "id": "ice-efficient",
+          "group": "整队更新方案",
+          "name": "燃油车：高效汽油车更新",
+          "upfront_cost": 100000.0,
+          "net_cost": -10000.0,
+          "abatement_t": 20.0,
+          "scenario_id": "fleet-ice-update",
+          "vehicle_count": "10",
+          "evaluation_years": "5",
+          "currency": "CNY",
+          "currency_year": "2025",
+          "data_status": "合成示例",
+          "powertrain": "ICE",
+          "baseline_powertrain": "ICE",
+          "energy_boundary": "manufacturing+use-phase",
+          "evaluation_km_per_vehicle": "100000",
+          "cost_scope": "整队车辆更新及配套投入与全周期能源维护残值增量"
+        }
+      ],
+      "upfront_cost": 100000.0,
+      "budget_remaining": 200000.0,
+      "net_cost": -10000.0,
+      "abatement_t": 20.0,
+      "cost_per_t": -500.0
+    },
+    {
+      "selected_ids": [],
+      "selected_measures": [],
+      "upfront_cost": 0.0,
+      "budget_remaining": 300000.0,
+      "net_cost": 0.0,
+      "abatement_t": 0.0,
+      "cost_per_t": null
+    }
+  ],
+  "assumptions": [
+    "Across-group effects are additive; at most one measure per group.",
+    "Net cost includes upfront cost. Future savings never offset upfront budget.",
+    "Alternatives are non-dominated states, not every feasible subset.",
+    "Amounts are undiscounted in one currency year; no automatic currency conversion."
+  ]
+}

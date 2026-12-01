@@ -1,0 +1,2 @@
+﻿id,group,name,upfront_cost,net_cost,abatement_t,scenario_id,vehicle_count,evaluation_years,currency,baseline_powertrain,cost_scope,currency_year,data_status,energy_boundary,evaluation_km_per_vehicle,powertrain
+hev-update,整队更新方案,混动车：非插电混合动力更新,180000,-20000,45,fleet-hev-update,10,5,CNY,ICE,整队车辆更新及配套投入与全周期能源维护残值增量,2025,合成示例,manufacturing+use-phase,100000,HEV

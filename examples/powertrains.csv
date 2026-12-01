@@ -1,0 +1,5 @@
+id,group,name,upfront_cost,net_cost,abatement_t,scenario_id,vehicle_count,evaluation_years,currency,currency_year,data_status,powertrain,baseline_powertrain,energy_boundary,evaluation_km_per_vehicle,cost_scope
+ice-efficient,整队更新方案,燃油车：高效汽油车更新,100000,-10000,20,fleet-ice-update,10,5,CNY,2025,合成示例,ICE,ICE,manufacturing+use-phase,100000,整队车辆更新及配套投入与全周期能源维护残值增量
+hev-update,整队更新方案,混动车：非插电混合动力更新,180000,-20000,45,fleet-hev-update,10,5,CNY,2025,合成示例,HEV,ICE,manufacturing+use-phase,100000,整队车辆更新及配套投入与全周期能源维护残值增量
+phev-update,整队更新方案,混动车：插电混合动力更新,240000,-15000,60,fleet-phev-update,10,5,CNY,2025,合成示例,PHEV,ICE,manufacturing+use-phase,100000,整队车辆更新及充电配套投入与全周期能源维护残值增量
+bev-update,整队更新方案,电车：纯电动车更新（含充电配套）,300000,-5000,85,fleet-bev-update,10,5,CNY,2025,合成示例,BEV,ICE,manufacturing+use-phase,100000,整队车辆更新及充电配套投入与全周期能源维护残值增量

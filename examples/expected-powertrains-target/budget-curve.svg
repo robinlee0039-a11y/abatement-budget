@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="610" viewBox="0 0 1000 610" role="img" aria-label="预算上限与最大可达减排量阶梯图">
+<rect width="1000" height="610" fill="#f4f7f5"/>
+<style>text{font-family:Arial,"Microsoft YaHei",sans-serif;fill:#173d32}.title{font-size:30px;font-weight:700}.label{font-size:15px}.small{font-size:13px}</style>
+<text x="96" y="57" class="small" fill="#34775f">ABATEMENT BUDGET / EXACT OPTIMIZATION</text>
+<text x="96" y="101" class="title">同一笔预算，找到更多减排</text>
+<text x="96" y="128" class="label">最大累计减排 · 5 年评价期 · 金额单位 CNY</text>
+<path d="M 96 498.00 H 916" stroke="#d6e3dc"/>
+<text x="81" y="503.00" text-anchor="end" class="small">0.0</text>
+<text x="96.00" y="524" text-anchor="middle" class="small">0</text>
+<path d="M 96 428.00 H 916" stroke="#d6e3dc"/>
+<text x="81" y="433.00" text-anchor="end" class="small">19.5</text>
+<text x="260.00" y="524" text-anchor="middle" class="small">60,000</text>
+<path d="M 96 358.00 H 916" stroke="#d6e3dc"/>
+<text x="81" y="363.00" text-anchor="end" class="small">39.1</text>
+<text x="424.00" y="524" text-anchor="middle" class="small">120,000</text>
+<path d="M 96 288.00 H 916" stroke="#d6e3dc"/>
+<text x="81" y="293.00" text-anchor="end" class="small">58.6</text>
+<text x="588.00" y="524" text-anchor="middle" class="small">180,000</text>
+<path d="M 96 218.00 H 916" stroke="#d6e3dc"/>
+<text x="81" y="223.00" text-anchor="end" class="small">78.2</text>
+<text x="752.00" y="524" text-anchor="middle" class="small">240,000</text>
+<path d="M 96 148.00 H 916" stroke="#d6e3dc"/>
+<text x="81" y="153.00" text-anchor="end" class="small">97.7</text>
+<text x="916.00" y="524" text-anchor="middle" class="small">300,000</text>
+<path d="M 96.00 498.00 H 369.33 V 426.39 H 588.00 V 336.87 H 752.00 V 283.17 H 916.00 V 193.65" fill="none" stroke="#187459" stroke-width="4"/>
+<circle cx="96.00" cy="498.00" r="4" fill="#187459"><title>预算 0；最大减排 0 t CO2e；</title></circle>
+<circle cx="369.33" cy="426.39" r="4" fill="#187459"><title>预算 100000；最大减排 20 t CO2e；ice-efficient</title></circle>
+<circle cx="588.00" cy="336.87" r="4" fill="#187459"><title>预算 180000；最大减排 45 t CO2e；hev-update</title></circle>
+<circle cx="752.00" cy="283.17" r="4" fill="#187459"><title>预算 240000；最大减排 60 t CO2e；phev-update</title></circle>
+<circle cx="916.00" cy="193.65" r="4" fill="#187459"><title>预算 300000；最大减排 85 t CO2e；bev-update</title></circle>
+<text x="22" y="325" transform="rotate(-90 22 325)" text-anchor="middle" class="label">累计减排 / t CO₂e</text>
+<text x="506" y="554" text-anchor="middle" class="label">前期预算上限</text>
+<text x="96" y="588" class="small">输入措施清单 · 每个互斥组最多选一项 · 未来节省不抵扣前期预算</text>
+</svg>

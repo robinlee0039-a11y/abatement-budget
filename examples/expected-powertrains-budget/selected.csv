@@ -1,0 +1,2 @@
+﻿id,group,name,upfront_cost,net_cost,abatement_t,scenario_id,vehicle_count,evaluation_years,currency,baseline_powertrain,cost_scope,currency_year,data_status,energy_boundary,evaluation_km_per_vehicle,powertrain
+bev-update,整队更新方案,电车：纯电动车更新（含充电配套）,300000,-5000,85,fleet-bev-update,10,5,CNY,ICE,整队车辆更新及充电配套投入与全周期能源维护残值增量,2025,合成示例,manufacturing+use-phase,100000,BEV

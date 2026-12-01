@@ -1,0 +1,6 @@
+id,group,name,upfront_cost,net_cost,abatement_t,scenario_id,vehicle_count,evaluation_years,currency,currency_year,data_status
+tires,市区轿车,低滚阻轮胎,4000,1200,8,urban-sedan,10,5,CNY,2025,合成示例
+lightweight,市区轿车,轻量化改造,7000,2800,13,urban-sedan,10,5,CNY,2025,合成示例
+routes,配送车,路线优化,5000,-1200,10,delivery,10,5,CNY,2025,合成示例
+powertrain,配送车,动力系统改造,8000,500,14,delivery,10,5,CNY,2025,合成示例
+tuning,公务车,维护调校,3000,-900,4,official,10,5,CNY,2025,合成示例

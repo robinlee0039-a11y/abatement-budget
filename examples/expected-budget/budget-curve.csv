@@ -1,0 +1,10 @@
+﻿budget,max_abatement_t,upfront_cost,net_cost,selected_ids
+0,0,0,0,
+3000,4,3000,-900,tuning
+4000,8,4000,1200,tires
+5000,10,5000,-1200,routes
+7000,13,7000,2800,lightweight
+8000,14,8000,-2100,routes|tuning
+9000,18,9000,0,routes|tires
+11000,18,9000,0,routes|tires
+12000,23,12000,1600,lightweight|routes
